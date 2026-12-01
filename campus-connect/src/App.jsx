@@ -1,3 +1,4 @@
+import Predict from './pages/Predict';
 import { lazy, Suspense } from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
 import Home from './pages/Home';
@@ -16,6 +17,7 @@ export default function App() {
   return (
     <>
       <nav className='nav'>
+        <Link to='/predict'>Placement Predictor</Link>
         <Link to='/'>Home</Link>
         {user && user.role === 'admin' && <Link to='/create'>Create Event</Link>}
         <span className='spacer' />
@@ -45,6 +47,7 @@ export default function App() {
           />
           <Route path='/login' element={<Login />} />
           <Route path='/register' element={<Register />} />
+          <Route path='/predict' element={<Predict />} />
           <Route path='*' element={<main className='container'><p>Page not found</p></main>} />
         </Routes>
       </Suspense>
